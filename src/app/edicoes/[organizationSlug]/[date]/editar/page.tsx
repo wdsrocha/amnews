@@ -16,9 +16,10 @@ import { slugify, stringToDate } from "@/lib/utils";
 export default async function Page({
   params,
 }: {
-  params: { organizationSlug: string; date: string };
+  params: Promise<{ organizationSlug: string; date: string }>;
 }) {
-  const edition = await getEdition(params.organizationSlug, params.date);
+  const { organizationSlug, date } = await params;
+  const edition = await getEdition(organizationSlug, date);
   const organizations = await getOrganizations();
 
   if (!edition) {

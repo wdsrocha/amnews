@@ -35,9 +35,10 @@ import {
 export default async function Page({
   params,
 }: {
-  params: { organizationSlug: string; date: string };
+  params: Promise<{ organizationSlug: string; date: string }>;
 }) {
-  const edition = await getEdition(params.organizationSlug, params.date);
+  const { organizationSlug, date } = await params;
+  const edition = await getEdition(organizationSlug, date);
 
   if (!edition) {
     return (
@@ -86,7 +87,7 @@ export default async function Page({
                 </CardDescription>
               </div>
               <Link
-                href={`/edicoes/${params.organizationSlug}/${params.date}/editar`}
+                href={`/edicoes/${organizationSlug}/${date}/editar`}
                 className={cn(
                   buttonVariants({ variant: "ghost", size: "sm" }),
                   "flex gap-x-1"

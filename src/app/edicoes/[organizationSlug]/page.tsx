@@ -6,11 +6,12 @@ import { slugify } from "@/lib/utils";
 export default async function Page({
   params,
 }: {
-  params: { organizationSlug: string };
+  params: Promise<{ organizationSlug: string }>;
 }) {
+  const { organizationSlug } = await params;
   const editions = (await getEditions())
     .filter(
-      (edition) => slugify(edition.organization) === params.organizationSlug
+      (edition) => slugify(edition.organization) === organizationSlug
     )
     .sort((a: Edition, b: Edition) => {
       return new Date(b.date).getTime() - new Date(a.date).getTime();
